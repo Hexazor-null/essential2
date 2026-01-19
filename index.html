@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Cuisine Restaurant</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        .animate-pulse-slow { animation: pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .8; } }
+    </style>
+</head>
+<body class="bg-amber-50">
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Komponen Icon (Pengganti Lucide biar ga perlu install)
+        const StarIcon = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        );
+        const ChefHatIcon = ({ className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg>
+        );
+
+        function RestaurantLanding() {
+            const [activeMenu, setActiveMenu] = useState('all');
+            const [scrolled, setScrolled] = useState(false);
+
+            useEffect(() => {
+                const handleScroll = () => setScrolled(window.scrollY > 50);
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+
+            const menuData = [
+                { name: 'Beef Wellington', price: '285K', category: 'main', img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=800', rating: 4.9 },
+                { name: 'Truffle Pasta', price: '165K', category: 'main', img: 'https://images.unsplash.com/photo-1473093226795-af9932fe5856?auto=format&fit=crop&q=80&w=800', rating: 4.8 },
+                { name: 'Lobster Bisque', price: '145K', category: 'appetizer', img: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&q=80&w=800', rating: 4.7 },
+                { name: 'Tiramisu', price: '85K', category: 'dessert', img: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&q=80&w=800', rating: 5.0 },
+                { name: 'Pan Seared Salmon', price: '195K', category: 'main', img: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&q=80&w=800', rating: 4.9 },
+                { name: 'Garden Salad', price: '65K', category: 'appetizer', img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&q=80&w=800', rating: 4.5 }
+            ];
+
+            const filteredItems = activeMenu === 'all' ? menuData : menuData.filter(item => item.category === activeMenu);
+            const whatsappLink = "https://wa.me/6281234567890";
+
+            return (
+                <div className="min-h-screen font-sans text-gray-800">
+                    {/* Navigation */}
+                    <nav className={`fixed w-full z-50 transition-all duration-500 ${scrolled ? 'bg-amber-900/95 backdrop-blur-md py-3 shadow-2xl' : 'bg-transparent py-5'}`}>
+                        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+                            <div className="flex items-center gap-2 group cursor-pointer">
+                                <ChefHatIcon className="w-8 h-8 text-amber-300 group-hover:rotate-12 transition-transform" />
+                                <span className="text-2xl font-bold text-white tracking-tighter">La Cuisine</span>
+                            </div>
+                            <div className="hidden md:flex gap-8 text-white/90 font-medium">
+                                <a href="#home" className="hover:text-amber-300 transition-colors">Home</a>
+                                <a href="#menu" className="hover:text-amber-300 transition-colors">Menu</a>
+                                <a href="#about" className="hover:text-amber-300 transition-colors">About</a>
+                            </div>
+                            <a href={whatsappLink} className="px-6 py-2 bg-amber-500 text-white rounded-full font-bold hover:bg-amber-600 transition shadow-lg shadow-amber-900/20">
+                                Reserve Table
+                            </a>
+                        </div>
+                    </nav>
+
+                    {/* Hero Section */}
+                    <section id="home" className="relative h-screen flex items-center">
+                        <div className="absolute inset-0 bg-black/40 z-10"></div>
+                        <div className="absolute inset-0 bg-gradient-to-r from-amber-950/90 to-transparent z-10"></div>
+                        <div className="absolute inset-0 bg-cover bg-center animate-pulse-slow" style={{backgroundImage: 'url(https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&q=80&w=1920)'}}></div>
+                        <div className="relative z-20 max-w-7xl mx-auto px-6 text-white">
+                            <div className="max-w-3xl space-y-6">
+                                <div className="inline-flex items-center gap-2 px-4 py-2 bg-amber-500/20 backdrop-blur-md rounded-full border border-amber-300/30">
+                                    <StarIcon className="w-4 h-4 text-amber-300 fill-amber-300" />
+                                    <span className="text-xs uppercase tracking-widest font-bold">Michelin Star Experience</span>
+                                </div>
+                                <h1 className="text-6xl md:text-8xl font-black leading-[0.9]">Taste the <br/><span className="text-amber-400">Excellence</span></h1>
+                                <p className="text-lg md:text-xl text-amber-50/80 max-w-xl leading-relaxed">Experience culinary mastery where every ingredient is a note and every dish is a symphony of flavors.</p>
+                                <div className="flex flex-wrap gap-4 pt-6">
+                                    <a href={whatsappLink} className="px-10 py-4 bg-amber-500 text-white rounded-full font-bold hover:bg-amber-600 transition-all transform hover:scale-105 shadow-xl">Book a Table</a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Menu Section */}
+                    <section id="menu" className="py-24 bg-white">
+                        <div className="max-w-7xl mx-auto px-6">
+                            <div className="text-center max-w-2xl mx-auto mb-16">
+                                <span className="text-amber-600 font-bold uppercase tracking-widest text-sm">Fine Selection</span>
+                                <h2 className="text-5xl font-black text-amber-950 mt-2 mb-4">Our Signature Dishes</h2>
+                            </div>
+
+                            {/* Filters */}
+                            <div className="flex justify-center gap-3 mb-16 flex-wrap">
+                                {['all', 'appetizer', 'main', 'dessert'].map(category => (
+                                    <button key={category} onClick={() => setActiveMenu(category)} className={`px-8 py-3 rounded-full font-bold transition-all capitalize border-2 ${activeMenu === category ? 'bg-amber-950 border-amber-950 text-white shadow-xl scale-105' : 'bg-transparent border-amber-100 text-amber-900 hover:border-amber-300'}`}>
+                                        {category}
+                                    </button>
+                                ))}
+                            </div>
+
+                            {/* Grid */}
+                            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                                {filteredItems.map((item, idx) => (
+                                    <div key={idx} className="group bg-white rounded-3xl overflow-hidden border border-amber-100 hover:shadow-2xl transition-all duration-500">
+                                        <div className="relative h-72 overflow-hidden">
+                                            <img src={item.img} alt={item.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                                            <div className="absolute bottom-4 left-4">
+                                                <span className="bg-amber-500 text-white px-4 py-1.5 rounded-full font-black text-lg shadow-lg">{item.price}</span>
+                                            </div>
+                                        </div>
+                                        <div className="p-8">
+                                            <div className="flex justify-between items-start mb-2">
+                                                <h3 className="text-2xl font-bold text-amber-950">{item.name}</h3>
+                                                <div className="flex items-center bg-amber-50 px-2 py-1 rounded-lg">
+                                                    <StarIcon className="w-4 h-4 text-amber-500 fill-amber-500 mr-1" />
+                                                    <span className="font-bold text-amber-900">{item.rating}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<RestaurantLanding />);
+    </script>
+</body>
+</html>
